@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ปฏิทินกิจกรรม | วิทยาลัยเทคนิคนางรอง</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <h2>ปฏิทินกิจกรรม วิทยาลัยเทคนิคนางรอง</h2>
+      <span>ระบบสารสนเทศเพื่อการประชาสัมพันธ์กิจกรรมสถานศึกษา</span>
+    </div>
+    <div class="nav-user">
+      <div class="user-meta">
+        <strong id="user-name">กำลังโหลด...</strong>
+        <small id="user-dept">-</small>
+      </div>
+      <button onclick="logout()" class="btn-logout">ออกจากระบบ</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- แถบค้นหาและปุ่มเพิ่มกิจกรรม (แสดงปุ่มเพิ่มเฉพาะ Admin) -->
+    <div class="toolbar">
+      <input type="text" id="search-input" placeholder="ค้นหาชื่อกิจกรรม หรือสถานที่จัดงาน..." onkeyup="filterActivities()">
+      <select id="status-filter" onchange="filterActivities()">
+        <option value="all">สถานะทั้งหมด</option>
+        <option value="กำลังจะมาถึง">กำลังจะมาถึง</option>
+        <option value="กำลังดำเนินการ">กำลังดำเนินการ</option>
+        <option value="เสร็จสิ้น">เสร็จสิ้น</option>
+      </select>
+      <button id="btn-open-modal" class="btn-primary hidden" onclick="openActivityModal()">+ เพิ่มกิจกรรมใหม่</button>
+    </div>
+
+    <!-- ตารางแสดงรายการปฏิทินกิจกรรม -->
+    <div class="card">
+      <table class="activity-table">
+        <thead>
+          <tr>
+            <th>วันที่จัดกิจกรรม</th>
+            <th>ชื่อกิจกรรม</th>
+            <th>สถานที่</th>
+            <th>รายละเอียด</th>
+            <th>สถานะ</th>
+            <th id="admin-col" class="hidden">จัดการ</th>
+          </tr>
+        </thead>
+        <tbody id="activity-list">
+          <tr><td colspan="6" class="text-center">กำลังโหลดข้อมูลกิจกรรมจาก Supabase...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Modal สำหรับเพิ่ม/แก้ไขกิจกรรม (Admin) -->
+  <div id="activity-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="modal-title">เพิ่มกิจกรรมใหม่</h3>
+      <form id="activity-form">
+        <input type="hidden" id="act-id">
+        <div class="form-group">
+          <label>ชื่อกิจกรรม</label>
+          <input type="text" id="act-name" required>
+        </div>
+        <div class="form-group">
+          <label>วันที่จัดกิจกรรม</label>
+          <input type="date" id="act-date" required>
+        </div>
+        <div class="form-group">
+          <label>สถานที่จัดกิจกรรม</label>
+          <input type="text" id="act-location" required>
+        </div>
+        <div class="form-group">
+          <label>สถานะกิจกรรม</label>
+          <select id="act-status">
+            <option value="กำลังจะมาถึง">กำลังจะมาถึง</option>
+            <option value="กำลังดำเนินการ">กำลังดำเนินการ</option>
+            <option value="เสร็จสิ้น">เสร็จสิ้น</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>รายละเอียดกิจกรรม</label>
+          <textarea id="act-desc" rows="3"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeActivityModal()">ยกเลิก</button>
+          <button type="submit" class="btn-primary">บันทึกข้อมูล</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

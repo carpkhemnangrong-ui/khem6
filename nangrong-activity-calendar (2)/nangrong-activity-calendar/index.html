@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เข้าสู่ระบบ | ระบบปฏิทินกิจกรรมวิทยาลัยเทคนิคนางรอง</title>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="auth-body">
+  <div class="auth-container">
+    <div class="auth-header">
+      <div class="badge">31901-2008 DevOps</div>
+      <h1>วิทยาลัยเทคนิคนางรอง</h1>
+      <p>ระบบลงทะเบียนเพื่อดูปฏิทินกิจกรรมสถานศึกษา</p>
+    </div>
+
+    <div class="tabs">
+      <button id="tab-login" class="tab-btn active" onclick="switchTab('login')">เข้าสู่ระบบ</button>
+      <button id="tab-register" class="tab-btn" onclick="switchTab('register')">สมัครสมาชิก</button>
+    </div>
+
+    <div id="alert-box" class="alert hidden"></div>
+
+    <!-- ฟอร์มเข้าสู่ระบบ -->
+    <form id="login-form" class="auth-form">
+      <div class="form-group">
+        <label>อีเมล (Email)</label>
+        <input type="email" id="login-email" placeholder="example@nangrong.ac.th" required>
+      </div>
+      <div class="form-group">
+        <label>รหัสผ่าน (Password)</label>
+        <input type="password" id="login-password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn-primary">เข้าสู่ระบบ</button>
+    </form>
+
+    <!-- ฟอร์มสมัครสมาชิก -->
+    <form id="register-form" class="auth-form hidden">
+      <div class="form-group">
+        <label>รหัสนักศึกษา / รหัสบุคลากร</label>
+        <input type="text" id="reg-code" placeholder="เช่น 68319010001" required>
+      </div>
+      <div class="form-group">
+        <label>ชื่อ - นามสกุล</label>
+        <input type="text" id="reg-name" placeholder="ระบุชื่อและนามสกุล" required>
+      </div>
+      <div class="form-group">
+        <label>แผนกวิชา / สังกัด</label>
+        <select id="reg-dept" required>
+          <option value="แผนกวิชาคอมพิวเตอร์ / เทคโนโลยีสารสนเทศ">แผนกวิชาคอมพิวเตอร์ / เทคโนโลยีสารสนเทศ</option>
+          <option value="แผนกวิชาช่างไฟฟ้ากำลัง">แผนกวิชาช่างไฟฟ้ากำลัง</option>
+          <option value="แผนกวิชาช่างอิเล็กทรอนิกส์">แผนกวิชาช่างอิเล็กทรอนิกส์</option>
+          <option value="แผนกวิชาช่างยนต์">แผนกวิชาช่างยนต์</option>
+          <option value="แผนกวิชาช่างกลโรงงาน">แผนกวิชาช่างกลโรงงาน</option>
+          <option value="แผนกวิชาการบัญชี / การตลาด">แผนกวิชาการบัญชี / การตลาด</option>
+          <option value="บุคลากร / ครูอาจารย์">บุคลากร / ครูอาจารย์</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>อีเมล (Email)</label>
+        <input type="email" id="reg-email" placeholder="example@nangrong.ac.th" required>
+      </div>
+      <div class="form-group">
+        <label>รหัสผ่าน (อย่างน้อย 6 ตัวอักษร)</label>
+        <input type="password" id="reg-password" minlength="6" placeholder="กำหนดรหัสผ่าน" required>
+      </div>
+      <button type="submit" class="btn-primary">ลงทะเบียนสมาชิก</button>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
